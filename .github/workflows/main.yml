@@ -6,12 +6,15 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-repo
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -19,8 +22,8 @@ jobs:
       - run: npx cap add android
       - run: npx cap sync android
       - run: ./gradlew assembleDebug
-        working-directory: android
+        working-directory: android-repo/android
       - uses: actions/upload-artifact@v4
         with:
           name: school-records-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android-repo/android/app/build/outputs/apk/debug/app-debug.apk
